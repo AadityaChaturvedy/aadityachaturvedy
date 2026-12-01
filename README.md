@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./orbital-showcase.svg" alt="Satellite orbiting Earth — Aaditya Chaturvedy Geospatial Projects" width="100%" />
+</p>
+
 # Hey there! 👋
 
 I'm **Aaditya Chaturvedy**, a student and researcher about AI/ML. I design and build systems at the intersection of data science and real-world impact.

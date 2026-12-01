@@ -1,0 +1,510 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="100%" role="img" aria-label="Satellite orbiting Earth — Aaditya Chaturvedy Geospatial Projects">
+  <title>Aaditya Chaturvedy — Orbital Geospatial Index</title>
+  <defs>
+    <radialGradient id="sphereShade" cx="32%" cy="28%" r="74%">
+      <stop offset="0%" stop-color="#181818"/>
+      <stop offset="65%" stop-color="#0d0d0d"/>
+      <stop offset="100%" stop-color="#080808"/>
+    </radialGradient>
+
+    <radialGradient id="terminatorGrad" cx="28%" cy="24%" r="74%">
+      <stop offset="40%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="76%" stop-color="#000000" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.80"/>
+    </radialGradient>
+
+    <linearGradient id="scanConeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="65%" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.01"/>
+    </linearGradient>
+
+    <pattern id="landHatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="4" stroke="#666666" stroke-width="0.7"/>
+    </pattern>
+
+    <clipPath id="earthClip">
+      <circle cx="234" cy="220" r="104"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .mono-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 9.5px;
+      letter-spacing: 1.2px;
+      fill: #737373;
+    }
+    .row-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10px;
+      fill: #737373;
+    }
+    .row-title {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: -0.2px;
+      fill: #c4c4c4;
+    }
+    .row-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.8px;
+      fill: #737373;
+    }
+    .row-desc {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 11px;
+      fill: #8a8a8a;
+    }
+    .row-stack {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 9.5px;
+      fill: #595959;
+    }
+
+    .earth-spin {
+      animation: earthSpin 28s linear infinite;
+    }
+    .sat-front {
+      animation: satOrbit 16s linear infinite, satFrontVis 16s steps(1, end) infinite;
+    }
+    .sat-back {
+      animation: satOrbit 16s linear infinite, satBackVis 16s steps(1, end) infinite;
+    }
+    .scan-beam {
+      animation: scanSweep 16s ease-in-out infinite;
+    }
+
+    @keyframes earthSpin {
+      0%   { transform: translateX(0px); }
+      100% { transform: translateX(-280px); }
+    }
+
+    @keyframes satOrbit {
+      0% { transform: translate(406.46px, 150.32px) rotate(68.00deg) scale(0.940); }
+      3.12% { transform: translate(407.67px, 162.88px) rotate(71.79deg) scale(0.979); }
+      6.25% { transform: translate(402.22px, 177.63px) rotate(75.86deg) scale(1.017); }
+      9.38% { transform: translate(390.30px, 194.00px) rotate(80.56deg) scale(1.051); }
+      12.5% { transform: translate(372.37px, 211.38px) rotate(86.43deg) scale(1.081); }
+      15.62% { transform: translate(349.12px, 229.09px) rotate(94.51deg) scale(1.106); }
+      18.75% { transform: translate(321.45px, 246.45px) rotate(106.82deg) scale(1.125); }
+      21.88% { transform: translate(290.42px, 262.79px) rotate(127.17deg) scale(1.136); }
+      25% { transform: translate(257.23px, 277.49px) rotate(158.00deg) scale(1.140); }
+      28.12% { transform: translate(223.13px, 289.97px) rotate(188.83deg) scale(1.136); }
+      31.25% { transform: translate(189.46px, 299.77px) rotate(209.18deg) scale(1.125); }
+      34.38% { transform: translate(157.50px, 306.51px) rotate(221.49deg) scale(1.106); }
+      37.5% { transform: translate(128.48px, 309.92px) rotate(229.57deg) scale(1.081); }
+      40.62% { transform: translate(103.51px, 309.87px) rotate(235.44deg) scale(1.051); }
+      43.75% { transform: translate(83.56px, 306.37px) rotate(240.14deg) scale(1.017); }
+      46.88% { transform: translate(69.39px, 299.55px) rotate(244.21deg) scale(0.979); }
+      50% { transform: translate(61.54px, 289.68px) rotate(248.00deg) scale(0.940); }
+      53.12% { transform: translate(60.33px, 277.12px) rotate(251.79deg) scale(0.901); }
+      56.25% { transform: translate(65.78px, 262.37px) rotate(255.86deg) scale(0.863); }
+      59.38% { transform: translate(77.70px, 246.00px) rotate(260.56deg) scale(0.829); }
+      62.5% { transform: translate(95.63px, 228.62px) rotate(266.43deg) scale(0.799); }
+      65.62% { transform: translate(118.88px, 210.91px) rotate(274.51deg) scale(0.774); }
+      68.75% { transform: translate(146.55px, 193.55px) rotate(286.82deg) scale(0.755); }
+      71.88% { transform: translate(177.58px, 177.21px) rotate(307.17deg) scale(0.744); }
+      75% { transform: translate(210.77px, 162.51px) rotate(338.00deg) scale(0.740); }
+      78.12% { transform: translate(244.87px, 150.03px) rotate(368.83deg) scale(0.744); }
+      81.25% { transform: translate(278.54px, 140.23px) rotate(389.18deg) scale(0.755); }
+      84.38% { transform: translate(310.50px, 133.49px) rotate(401.49deg) scale(0.774); }
+      87.5% { transform: translate(339.52px, 130.08px) rotate(409.57deg) scale(0.799); }
+      90.62% { transform: translate(364.49px, 130.13px) rotate(415.44deg) scale(0.829); }
+      93.75% { transform: translate(384.44px, 133.63px) rotate(420.14deg) scale(0.863); }
+      96.88% { transform: translate(398.61px, 140.45px) rotate(424.21deg) scale(0.901); }
+      100% { transform: translate(406.46px, 150.32px) rotate(428.00deg) scale(0.940); }
+    }
+
+    @keyframes satFrontVis {
+      0%   { opacity: 1; }
+      50%  { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes satBackVis {
+      0%   { opacity: 0; }
+      50%  { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes scanSweep {
+      0%   { opacity: 0.12; }
+      10%  { opacity: 0.90; }
+      40%  { opacity: 0.90; }
+      50%  { opacity: 0.08; }
+      100% { opacity: 0.12; }
+    }
+
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 0.25; }
+      50%      { opacity: 0.85; }
+    }
+
+    @keyframes cardActive {
+      0%, 23%   { opacity: 1; }
+      25%, 98%  { opacity: 0; }
+      100%      { opacity: 1; }
+    }
+
+    @keyframes textBright {
+      0%, 23%   { fill: #ffffff; }
+      25%, 98%  { fill: #737373; }
+      100%      { fill: #ffffff; }
+    }
+
+    @keyframes titleBright {
+      0%, 23%   { fill: #ffffff; }
+      25%, 98%  { fill: #c4c4c4; }
+      100%      { fill: #ffffff; }
+    }
+
+    @keyframes cardProgress {
+      0%        { transform: scaleX(0); opacity: 1; }
+      24%       { transform: scaleX(1); opacity: 1; }
+      25%, 99%  { transform: scaleX(0); opacity: 0; }
+      100%      { transform: scaleX(0); opacity: 1; }
+    }
+  </style>
+
+  <!-- Flat matte architectural background -->
+  <rect x="0" y="0" width="900" height="440" fill="#0a0a0a"/>
+
+  <!-- Subtle drafting corner registration ticks -->
+  <g stroke="#4a4a4a" stroke-width="1" fill="none">
+    <path d="M 14,22 L 14,14 L 22,14"/>
+    <path d="M 878,14 L 886,14 L 886,22"/>
+    <path d="M 14,418 L 14,426 L 22,426"/>
+    <path d="M 878,426 L 886,426 L 886,418"/>
+  </g>
+
+  <!-- Minimalist pinpoint stars -->
+  <g>
+    <circle cx="218" cy="34" r="0.9" fill="#ffffff" opacity="0.6" style="animation: starTwinkle 5.2s ease-in-out 1.1s infinite;"/>
+      <circle cx="308" cy="44" r="1.0" fill="#ffffff" opacity="0.65" style="animation: starTwinkle 4.0s ease-in-out 2.0s infinite;"/>
+      <circle cx="392" cy="56" r="0.8" fill="#a3a3a3" opacity="0.5"/>
+      <circle cx="438" cy="108" r="0.9" fill="#a3a3a3" opacity="0.55"/>
+      <circle cx="426" cy="174" r="1.0" fill="#ffffff" opacity="0.7" style="animation: starTwinkle 4.8s ease-in-out 0.6s infinite;"/>
+      <circle cx="440" cy="256" r="0.7" fill="#a3a3a3" opacity="0.45"/>
+      <circle cx="414" cy="326" r="0.9" fill="#ffffff" opacity="0.6" style="animation: starTwinkle 3.9s ease-in-out 1.7s infinite;"/>
+      <circle cx="378" cy="382" r="0.8" fill="#a3a3a3" opacity="0.5"/>
+      <circle cx="294" cy="386" r="0.7" fill="#a3a3a3" opacity="0.45"/>
+      <circle cx="194" cy="384" r="0.9" fill="#ffffff" opacity="0.55" style="animation: starTwinkle 4.6s ease-in-out 0.9s infinite;"/>
+      <circle cx="106" cy="372" r="1.0" fill="#a3a3a3" opacity="0.65"/>
+      <circle cx="48" cy="344" r="0.8" fill="#a3a3a3" opacity="0.5"/>
+      <circle cx="34" cy="276" r="0.9" fill="#ffffff" opacity="0.6" style="animation: starTwinkle 5.0s ease-in-out 2.2s infinite;"/>
+      <circle cx="56" cy="206" r="0.7" fill="#a3a3a3" opacity="0.4"/>
+      <circle cx="38" cy="134" r="1.0" fill="#a3a3a3" opacity="0.65"/>
+      <circle cx="82" cy="96" r="0.7" fill="#a3a3a3" opacity="0.45"/>
+      <circle cx="366" cy="118" r="0.8" fill="#a3a3a3" opacity="0.45"/>
+      <circle cx="92" cy="308" r="0.7" fill="#a3a3a3" opacity="0.4"/>
+      <circle cx="352" cy="344" r="0.8" fill="#a3a3a3" opacity="0.5"/>
+      <circle cx="158" cy="92" r="0.7" fill="#a3a3a3" opacity="0.4"/>
+      <circle cx="274" cy="72" r="0.7" fill="#a3a3a3" opacity="0.45"/>
+  </g>
+
+  <!-- Top-left technical plate caption -->
+  <text x="26" y="44" class="mono-label">PLATE 01 / LEO SSO</text>
+
+  <!-- 1. BACK LAYER: Back half of orbit + satellite when behind Earth -->
+  <path d="M 61.54,289.68 A 186,62 -22 0 1 406.46,150.32"
+        fill="none" stroke="#454545" stroke-width="1" stroke-dasharray="3 4"/>
+
+  <g class="sat-back">
+    <line x1="-10" y1="0" x2="10" y2="0" stroke="#737373" stroke-width="1.2"/>
+    <rect x="-31" y="-5" width="21" height="10" fill="#0a0a0a" stroke="#a3a3a3" stroke-width="0.9"/>
+    <rect x="10" y="-5" width="21" height="10" fill="#0a0a0a" stroke="#a3a3a3" stroke-width="0.9"/>
+    <rect x="-7.5" y="-5.5" width="15" height="11" fill="#1a1a1a" stroke="#d4d4d4" stroke-width="1"/>
+    <rect x="-3" y="5.5" width="6" height="4" fill="#0a0a0a" stroke="#a3a3a3" stroke-width="0.8"/>
+    <path d="M -3.5,-8.5 Q 0,-11.5 3.5,-8.5" fill="none" stroke="#a3a3a3" stroke-width="0.9"/>
+  </g>
+
+  <!-- 2. EARTH LAYER: Cartographic engraved wireframe & hatched continents -->
+  <circle cx="234" cy="220" r="111" fill="none" stroke="#333333" stroke-width="0.7" stroke-dasharray="2 4"/>
+  <circle cx="234" cy="220" r="104" fill="url(#sphereShade)"/>
+
+  <g clip-path="url(#earthClip)">
+    <!-- Fine cartographic graticule -->
+    <g stroke="#2a2a2a" stroke-width="0.6" fill="none">
+      <line x1="120" y1="220" x2="348" y2="220"/>
+      <ellipse cx="234" cy="220" rx="104" ry="34"/>
+      <ellipse cx="234" cy="220" rx="104" ry="68"/>
+      <ellipse cx="234" cy="220" rx="42" ry="104"/>
+      <ellipse cx="234" cy="220" rx="78" ry="104"/>
+    </g>
+
+    <!-- Seamless 280px repeating hatched landmass strip -->
+    <g class="earth-spin">
+      <g transform="translate(0, 0)">
+        <!-- North & South America -->
+        <path d="M 18,156 L 46,146 L 74,158 L 82,182 L 64,198 L 46,206 L 54,226 L 78,240 L 86,270 L 68,304 L 54,298 L 48,258 L 36,234 L 22,208 L 14,184 Z"
+              fill="#1a1a1a" stroke="#d4d4d4" stroke-width="0.9" stroke-linejoin="round"/>
+        <path d="M 18,156 L 46,146 L 74,158 L 82,182 L 64,198 L 46,206 L 54,226 L 78,240 L 86,270 L 68,304 L 54,298 L 48,258 L 36,234 L 22,208 L 14,184 Z"
+              fill="url(#landHatch)"/>
+        <!-- Greenland -->
+        <path d="M 88,134 L 106,130 L 112,142 L 94,146 Z"
+              fill="#1a1a1a" stroke="#d4d4d4" stroke-width="0.8"/>
+        <path d="M 88,134 L 106,130 L 112,142 L 94,146 Z"
+              fill="url(#landHatch)"/>
+        <!-- Europe & Africa -->
+        <path d="M 128,150 L 166,140 L 194,150 L 188,176 L 162,182 L 144,178 L 128,168 Z"
+              fill="#1a1a1a" stroke="#d4d4d4" stroke-width="0.9" stroke-linejoin="round"/>
+        <path d="M 128,150 L 166,140 L 194,150 L 188,176 L 162,182 L 144,178 L 128,168 Z"
+              fill="url(#landHatch)"/>
+        <path d="M 134,188 L 172,188 L 186,210 L 196,236 L 182,268 L 166,294 L 152,286 L 144,250 L 128,228 L 124,204 Z"
+              fill="#1a1a1a" stroke="#d4d4d4" stroke-width="0.9" stroke-linejoin="round"/>
+        <path d="M 134,188 L 172,188 L 186,210 L 196,236 L 182,268 L 166,294 L 152,286 L 144,250 L 128,228 L 124,204 Z"
+              fill="url(#landHatch)"/>
+        <!-- Eurasia + Prominent Indian Subcontinent -->
+        <path d="M 192,142 L 264,138 L 278,160 L 274,194 L 256,210 L 242,204 L 234,218 L 224,244 L 214,216 L 200,202 L 188,184 Z"
+              fill="#1a1a1a" stroke="#d4d4d4" stroke-width="0.95" stroke-linejoin="round"/>
+        <path d="M 192,142 L 264,138 L 278,160 L 274,194 L 256,210 L 242,204 L 234,218 L 224,244 L 214,216 L 200,202 L 188,184 Z"
+              fill="url(#landHatch)"/>
+        <!-- Sri Lanka -->
+        <ellipse cx="229" cy="251" rx="2.4" ry="3.6" fill="#1a1a1a" stroke="#d4d4d4" stroke-width="0.8"/>
+        <!-- SE Asia & Australia -->
+        <path d="M 244,222 L 254,220 L 258,236 L 248,240 Z"
+              fill="#1a1a1a" stroke="#d4d4d4" stroke-width="0.8"/>
+        <path d="M 246,258 L 274,254 L 278,280 L 256,286 L 244,274 Z"
+              fill="#1a1a1a" stroke="#d4d4d4" stroke-width="0.9" stroke-linejoin="round"/>
+        <path d="M 246,258 L 274,254 L 278,280 L 256,286 L 244,274 Z"
+              fill="url(#landHatch)"/>
+        <!-- Technical Survey Reticle over India (no glow) -->
+        <g stroke="#ffffff" stroke-width="0.85" fill="none">
+          <line x1="219" y1="220" x2="227" y2="220"/>
+          <line x1="223" y1="216" x2="223" y2="224"/>
+          <path d="M 218,215 L 220.5,215 M 218,215 L 218,217.5 M 228,215 L 225.5,215 M 228,215 L 228,217.5 M 218,225 L 220.5,225 M 218,225 L 218,222.5 M 228,225 L 225.5,225 M 228,225 L 228,222.5"/>
+          <rect x="219.5" y="234.5" width="3" height="3" fill="#ffffff" stroke="none"/>
+        </g>
+      </g>
+      <g transform="translate(280, 0)">
+        <!-- North & South America -->
+        <path d="M 18,156 L 46,146 L 74,158 L 82,182 L 64,198 L 46,206 L 54,226 L 78,240 L 86,270 L 68,304 L 54,298 L 48,258 L 36,234 L 22,208 L 14,184 Z"
+              fill="#1a1a1a" stroke="#d4d4d4" stroke-width="0.9" stroke-linejoin="round"/>
+        <path d="M 18,156 L 46,146 L 74,158 L 82,182 L 64,198 L 46,206 L 54,226 L 78,240 L 86,270 L 68,304 L 54,298 L 48,258 L 36,234 L 22,208 L 14,184 Z"
+              fill="url(#landHatch)"/>
+        <!-- Greenland -->
+        <path d="M 88,134 L 106,130 L 112,142 L 94,146 Z"
+              fill="#1a1a1a" stroke="#d4d4d4" stroke-width="0.8"/>
+        <path d="M 88,134 L 106,130 L 112,142 L 94,146 Z"
+              fill="url(#landHatch)"/>
+        <!-- Europe & Africa -->
+        <path d="M 128,150 L 166,140 L 194,150 L 188,176 L 162,182 L 144,178 L 128,168 Z"
+              fill="#1a1a1a" stroke="#d4d4d4" stroke-width="0.9" stroke-linejoin="round"/>
+        <path d="M 128,150 L 166,140 L 194,150 L 188,176 L 162,182 L 144,178 L 128,168 Z"
+              fill="url(#landHatch)"/>
+        <path d="M 134,188 L 172,188 L 186,210 L 196,236 L 182,268 L 166,294 L 152,286 L 144,250 L 128,228 L 124,204 Z"
+              fill="#1a1a1a" stroke="#d4d4d4" stroke-width="0.9" stroke-linejoin="round"/>
+        <path d="M 134,188 L 172,188 L 186,210 L 196,236 L 182,268 L 166,294 L 152,286 L 144,250 L 128,228 L 124,204 Z"
+              fill="url(#landHatch)"/>
+        <!-- Eurasia + Prominent Indian Subcontinent -->
+        <path d="M 192,142 L 264,138 L 278,160 L 274,194 L 256,210 L 242,204 L 234,218 L 224,244 L 214,216 L 200,202 L 188,184 Z"
+              fill="#1a1a1a" stroke="#d4d4d4" stroke-width="0.95" stroke-linejoin="round"/>
+        <path d="M 192,142 L 264,138 L 278,160 L 274,194 L 256,210 L 242,204 L 234,218 L 224,244 L 214,216 L 200,202 L 188,184 Z"
+              fill="url(#landHatch)"/>
+        <!-- Sri Lanka -->
+        <ellipse cx="229" cy="251" rx="2.4" ry="3.6" fill="#1a1a1a" stroke="#d4d4d4" stroke-width="0.8"/>
+        <!-- SE Asia & Australia -->
+        <path d="M 244,222 L 254,220 L 258,236 L 248,240 Z"
+              fill="#1a1a1a" stroke="#d4d4d4" stroke-width="0.8"/>
+        <path d="M 246,258 L 274,254 L 278,280 L 256,286 L 244,274 Z"
+              fill="#1a1a1a" stroke="#d4d4d4" stroke-width="0.9" stroke-linejoin="round"/>
+        <path d="M 246,258 L 274,254 L 278,280 L 256,286 L 244,274 Z"
+              fill="url(#landHatch)"/>
+        <!-- Technical Survey Reticle over India (no glow) -->
+        <g stroke="#ffffff" stroke-width="0.85" fill="none">
+          <line x1="219" y1="220" x2="227" y2="220"/>
+          <line x1="223" y1="216" x2="223" y2="224"/>
+          <path d="M 218,215 L 220.5,215 M 218,215 L 218,217.5 M 228,215 L 225.5,215 M 228,215 L 228,217.5 M 218,225 L 220.5,225 M 218,225 L 218,222.5 M 228,225 L 225.5,225 M 228,225 L 228,222.5"/>
+          <rect x="219.5" y="234.5" width="3" height="3" fill="#ffffff" stroke="none"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- Monochrome 3D terminator shading -->
+    <circle cx="234" cy="220" r="104" fill="url(#terminatorGrad)"/>
+  </g>
+
+  <!-- Crisp globe perimeter -->
+  <circle cx="234" cy="220" r="104" fill="none" stroke="#e5e5e5" stroke-width="1.2"/>
+
+  <!-- 3. FRONT LAYER: Front half of orbit + technical line-art satellite -->
+  <path d="M 406.46,150.32 A 186,62 -22 0 1 61.54,289.68"
+        fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.88"/>
+
+  <g class="sat-front">
+    <!-- Nadir technical scan cone (+Y points to Earth center) -->
+    <g class="scan-beam">
+      <polygon points="-2.5,9 2.5,9 24,52 -24,52" fill="url(#scanConeGrad)"/>
+      <line x1="-2.5" y1="9" x2="-24" y2="52" stroke="#ffffff" stroke-width="0.7" stroke-opacity="0.6" stroke-dasharray="2 2"/>
+      <line x1="2.5" y1="9" x2="24" y2="52" stroke="#ffffff" stroke-width="0.7" stroke-opacity="0.6" stroke-dasharray="2 2"/>
+      <path d="M -23,51 Q 0,57 23,51" fill="none" stroke="#ffffff" stroke-width="0.9" stroke-opacity="0.7" stroke-dasharray="3 2"/>
+    </g>
+
+    <!-- Solar array truss -->
+    <line x1="-10" y1="0" x2="10" y2="0" stroke="#ffffff" stroke-width="1.3"/>
+
+    <!-- Left & Right Photovoltaic Wings (technical line art) -->
+    <rect x="-31" y="-5" width="21" height="10" fill="#0a0a0a" stroke="#ffffff" stroke-width="1"/>
+    <line x1="-24" y1="-5" x2="-24" y2="5" stroke="#a3a3a3" stroke-width="0.55"/>
+    <line x1="-17" y1="-5" x2="-17" y2="5" stroke="#a3a3a3" stroke-width="0.55"/>
+    <line x1="-31" y1="0" x2="-10" y2="0" stroke="#a3a3a3" stroke-width="0.55"/>
+
+    <rect x="10" y="-5" width="21" height="10" fill="#0a0a0a" stroke="#ffffff" stroke-width="1"/>
+    <line x1="17" y1="-5" x2="17" y2="5" stroke="#a3a3a3" stroke-width="0.55"/>
+    <line x1="24" y1="-5" x2="24" y2="5" stroke="#a3a3a3" stroke-width="0.55"/>
+    <line x1="10" y1="0" x2="31" y2="0" stroke="#a3a3a3" stroke-width="0.55"/>
+
+    <!-- Faceted Spacecraft Bus -->
+    <rect x="-7.5" y="-5.5" width="15" height="11" fill="#1a1a1a" stroke="#ffffff" stroke-width="1.1"/>
+    <line x1="-7.5" y1="-1" x2="7.5" y2="-1" stroke="#737373" stroke-width="0.6"/>
+    <line x1="0" y1="-5.5" x2="0" y2="5.5" stroke="#525252" stroke-width="0.5"/>
+
+    <!-- Nadir Optical Lens Housing -->
+    <rect x="-3" y="5.5" width="6" height="4" fill="#0a0a0a" stroke="#ffffff" stroke-width="0.9"/>
+    <circle cx="0" cy="8.2" r="1.2" fill="#ffffff"/>
+
+    <!-- High-Gain Antenna Dish -->
+    <line x1="0" y1="-5.5" x2="0" y2="-8" stroke="#d4d4d4" stroke-width="0.9"/>
+    <path d="M -3.8,-8.5 Q 0,-11.5 3.8,-8.5" fill="none" stroke="#ffffff" stroke-width="1"/>
+  </g>
+
+  <!-- Bottom-left figure caption -->
+  <text x="234" y="414" text-anchor="middle" class="mono-label">FIG. 01 — SSO 705 KM / 98.2° / SWATH 290 KM</text>
+
+  <!-- Vertical hairline divider -->
+  <line x1="468" y1="26" x2="468" y2="414" stroke="#222222" stroke-width="1"/>
+
+  <!-- RIGHT PLATE: Editorial Typographic Mission Index -->
+  <g>
+    <text x="492" y="44" class="mono-label">ORBITAL INDEX</text>
+    <text x="874" y="44" text-anchor="end" class="mono-label">04 MISSIONS</text>
+
+
+    <!-- Row 01: dcefi-framework -->
+    <g>
+      <!-- Subtle active tonal band -->
+      <rect x="492" y="60" width="382" height="80" fill="#141414" opacity="0"
+            style="animation: cardActive 16s linear 0s infinite;"/>
+      <!-- Crisp 2px white left indicator bar when active -->
+      <rect x="492" y="60" width="2" height="80" fill="#ffffff" opacity="0"
+            style="animation: cardActive 16s linear 0s infinite;"/>
+      <!-- Top hairline rule -->
+      <line x1="492" y1="60" x2="874" y2="60" stroke="#1f1f1f" stroke-width="1"/>
+      <!-- Active sweep rule along top edge -->
+      <g transform="translate(492, 60)">
+        <rect x="0" y="0" width="382" height="1.5" fill="#ffffff"
+              style="transform-box: fill-box; transform-origin: 0 50%; animation: cardProgress 16s linear 0s infinite;"/>
+      </g>
+
+      <!-- Index number, Title, and Category (single text nodes, no weight-shift ghosting) -->
+      <text x="504" y="87" class="row-num"
+            style="animation: textBright 16s linear 0s infinite;">01</text>
+      <text x="532" y="88" class="row-title"
+            style="animation: titleBright 16s linear 0s infinite;">dcefi-framework</text>
+      <text x="874" y="87" text-anchor="end" class="row-tag"
+            style="animation: textBright 16s linear 0s infinite;">THERMAL / EO</text>
+
+      <!-- Description & Sensor Stack -->
+      <text x="532" y="108" class="row-desc">Data center thermal plumes (ΔT) &amp; land-cover change</text>
+      <text x="532" y="124" class="row-stack">Sentinel-2 / Landsat 8-9 / GEE</text>
+    </g>
+
+    <!-- Row 02: kerala-lews -->
+    <g>
+      <!-- Subtle active tonal band -->
+      <rect x="492" y="140" width="382" height="80" fill="#141414" opacity="0"
+            style="animation: cardActive 16s linear -12s infinite;"/>
+      <!-- Crisp 2px white left indicator bar when active -->
+      <rect x="492" y="140" width="2" height="80" fill="#ffffff" opacity="0"
+            style="animation: cardActive 16s linear -12s infinite;"/>
+      <!-- Top hairline rule -->
+      <line x1="492" y1="140" x2="874" y2="140" stroke="#1f1f1f" stroke-width="1"/>
+      <!-- Active sweep rule along top edge -->
+      <g transform="translate(492, 140)">
+        <rect x="0" y="0" width="382" height="1.5" fill="#ffffff"
+              style="transform-box: fill-box; transform-origin: 0 50%; animation: cardProgress 16s linear -12s infinite;"/>
+      </g>
+
+      <!-- Index number, Title, and Category (single text nodes, no weight-shift ghosting) -->
+      <text x="504" y="167" class="row-num"
+            style="animation: textBright 16s linear -12s infinite;">02</text>
+      <text x="532" y="168" class="row-title"
+            style="animation: titleBright 16s linear -12s infinite;">kerala-lews</text>
+      <text x="874" y="167" text-anchor="end" class="row-tag"
+            style="animation: textBright 16s linear -12s infinite;">HAZARD / SAR</text>
+
+      <!-- Description & Sensor Stack -->
+      <text x="532" y="188" class="row-desc">Western Ghats landslide susceptibility &amp; early warning</text>
+      <text x="532" y="204" class="row-stack">Sentinel-1 / Sentinel-2 / SRTM / Spatial XGBoost</text>
+    </g>
+
+    <!-- Row 03: TerraYield-ML -->
+    <g>
+      <!-- Subtle active tonal band -->
+      <rect x="492" y="220" width="382" height="80" fill="#141414" opacity="0"
+            style="animation: cardActive 16s linear -8s infinite;"/>
+      <!-- Crisp 2px white left indicator bar when active -->
+      <rect x="492" y="220" width="2" height="80" fill="#ffffff" opacity="0"
+            style="animation: cardActive 16s linear -8s infinite;"/>
+      <!-- Top hairline rule -->
+      <line x1="492" y1="220" x2="874" y2="220" stroke="#1f1f1f" stroke-width="1"/>
+      <!-- Active sweep rule along top edge -->
+      <g transform="translate(492, 220)">
+        <rect x="0" y="0" width="382" height="1.5" fill="#ffffff"
+              style="transform-box: fill-box; transform-origin: 0 50%; animation: cardProgress 16s linear -8s infinite;"/>
+      </g>
+
+      <!-- Index number, Title, and Category (single text nodes, no weight-shift ghosting) -->
+      <text x="504" y="247" class="row-num"
+            style="animation: textBright 16s linear -8s infinite;">03</text>
+      <text x="532" y="248" class="row-title"
+            style="animation: titleBright 16s linear -8s infinite;">TerraYield-ML</text>
+      <text x="874" y="247" text-anchor="end" class="row-tag"
+            style="animation: textBright 16s linear -8s infinite;">AGRI / CLIMATE</text>
+
+      <!-- Description & Sensor Stack -->
+      <text x="532" y="268" class="row-desc">666-district India crop yield hindcasting &amp; nowcasting</text>
+      <text x="532" y="284" class="row-stack">MODIS NDVI / ERA5-Land / CatBoost / XGBoost</text>
+    </g>
+
+    <!-- Row 04: ERETA -->
+    <g>
+      <!-- Subtle active tonal band -->
+      <rect x="492" y="300" width="382" height="80" fill="#141414" opacity="0"
+            style="animation: cardActive 16s linear -4s infinite;"/>
+      <!-- Crisp 2px white left indicator bar when active -->
+      <rect x="492" y="300" width="2" height="80" fill="#ffffff" opacity="0"
+            style="animation: cardActive 16s linear -4s infinite;"/>
+      <!-- Top hairline rule -->
+      <line x1="492" y1="300" x2="874" y2="300" stroke="#1f1f1f" stroke-width="1"/>
+      <!-- Active sweep rule along top edge -->
+      <g transform="translate(492, 300)">
+        <rect x="0" y="0" width="382" height="1.5" fill="#ffffff"
+              style="transform-box: fill-box; transform-origin: 0 50%; animation: cardProgress 16s linear -4s infinite;"/>
+      </g>
+
+      <!-- Index number, Title, and Category (single text nodes, no weight-shift ghosting) -->
+      <text x="504" y="327" class="row-num"
+            style="animation: textBright 16s linear -4s infinite;">04</text>
+      <text x="532" y="328" class="row-title"
+            style="animation: titleBright 16s linear -4s infinite;">ERETA</text>
+      <text x="874" y="327" text-anchor="end" class="row-tag"
+            style="animation: textBright 16s linear -4s infinite;">IOT / NDVI</text>
+
+      <!-- Description & Sensor Stack -->
+      <text x="532" y="348" class="row-desc">Satellite NDVI &amp; edge-sensor agricultural monitoring</text>
+      <text x="532" y="364" class="row-stack">Sentinel API / LSTM / ESP32 / Next.js</text>
+    </g>
+    <line x1="492" y1="380" x2="874" y2="380" stroke="#1f1f1f" stroke-width="1"/>
+
+    <!-- Footer -->
+    <text x="492" y="414" class="mono-label">AADITYA CHATURVEDY</text>
+    <text x="874" y="414" text-anchor="end" class="mono-label">20.6°N 78.9°E</text>
+  </g>
+
+  <!-- Crisp 1px outer frame -->
+  <rect x="0.5" y="0.5" width="899" height="439" fill="none" stroke="#262626" stroke-width="1"/>
+</svg>
